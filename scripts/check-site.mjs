@@ -512,6 +512,55 @@ function dossierRoutes() {
   )
 }
 
+// --- Certificate: Google "Sound the Alarm: Detection and Response" ---
+{
+  const verify =
+    'https://www.coursera.org/account/accomplishments/verify/0TMQJTB228MC'
+  const thumb = '/assets/images/.certificates/google-detection-and-response'
+  for (const route of ['/certificados/', '/en/certificates/']) {
+    const html = page(route)
+    check(
+      `${route} lists Sound the Alarm`,
+      text(html).includes('Sound the Alarm: Detection and Response')
+    )
+    check(
+      `${route} links its Coursera verification`,
+      html.includes(`href="${verify}"`)
+    )
+    check(
+      `${route} shows its thumbnail`,
+      html.includes(`${thumb}.jpg`) && html.includes(`${thumb}.webp`)
+    )
+    check(
+      `${route} dates it 2026-12-09`,
+      html.includes('datetime="2026-12-09"')
+    )
+  }
+  check(
+    'certificate thumbnail jpg exists',
+    existsSync(join(dist, `${thumb}.jpg`))
+  )
+  check(
+    'certificate thumbnail webp exists',
+    existsSync(join(dist, `${thumb}.webp`))
+  )
+  check(
+    'certificates page counts 09 files',
+    text(page('/certificados/')).includes('CERTIFICADOS · 09')
+  )
+  for (const [route, date] of [
+    ['/resumo/', 'dez 2026'],
+    ['/en/resume/', 'Dec 2026'],
+  ]) {
+    const html = page(route)
+    check(
+      `${route} lists Sound the Alarm`,
+      html.includes(`href="${verify}"`) &&
+        text(html).includes(`Sound the Alarm: Detection and Response (${date})`)
+    )
+  }
+}
+
 // --- end of checks ---
 
 for (const failure of failures) console.log(`FAIL ${failure}`)

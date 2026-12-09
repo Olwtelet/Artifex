@@ -32,6 +32,14 @@ export const certificateGroups: CertificateGroup[] = [
     thumbnail: { width: 960, height: 720 },
     certificates: [
       {
+        slug: 'google-detection-and-response',
+        name: 'Sound the Alarm: Detection and Response',
+        lang: 'en',
+        issued: '2026-12-09',
+        verifyUrl:
+          'https://www.coursera.org/account/accomplishments/verify/0TMQJTB228MC',
+      },
+      {
         slug: 'google-linux-and-sql',
         name: 'Tools of the Trade: Linux and SQL',
         lang: 'en',
