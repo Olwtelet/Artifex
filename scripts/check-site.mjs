@@ -561,6 +561,24 @@ function dossierRoutes() {
   }
 }
 
+// --- Olwtelet Productions: linked by name, founded by Isaac ---
+{
+  const site = 'https://olwteletproductions.vercel.app/'
+  const linked = new RegExp(
+    `<a\\s[^>]*href="${site}"[^>]*>\\s*Olwtelet Productions\\s*</a>`
+  )
+  for (const [route, claim] of [
+    ['/', 'Fundei a Olwtelet Productions'],
+    ['/en/', 'I founded Olwtelet Productions'],
+    ['/resumo/', 'Fundador da Olwtelet Productions'],
+    ['/en/resume/', 'Founder of Olwtelet Productions'],
+  ]) {
+    const html = page(route)
+    check(`${route} links the words Olwtelet Productions`, linked.test(html))
+    check(`${route} says "${claim}"`, text(html).includes(claim))
+  }
+}
+
 // --- end of checks ---
 
 for (const failure of failures) console.log(`FAIL ${failure}`)
