@@ -579,6 +579,26 @@ function dossierRoutes() {
   }
 }
 
+// --- Veil: linked, and described as the bluffing game it is ---
+{
+  const linked =
+    /<a\s[^>]*href="https:\/\/veilgame\.pages\.dev\/"[^>]*>\s*Veil\s*<\/a>/
+  for (const [route, genre] of [
+    ['/', 'jogo de blefe e dedução em tempo real'],
+    ['/en/', 'real-time bluffing and deduction game'],
+    ['/resumo/', 'jogo de blefe e dedução em tempo real'],
+    ['/en/resume/', 'real-time bluffing and deduction game'],
+  ]) {
+    const html = page(route)
+    check(`${route} links Veil`, linked.test(html))
+    check(`${route} calls Veil a bluffing game`, text(html).includes(genre))
+    check(
+      `${route} no longer calls Veil chess-like`,
+      !/xadrez|chess/i.test(text(html))
+    )
+  }
+}
+
 // --- end of checks ---
 
 for (const failure of failures) console.log(`FAIL ${failure}`)
