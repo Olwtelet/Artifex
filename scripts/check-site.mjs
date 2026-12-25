@@ -599,6 +599,64 @@ function dossierRoutes() {
   }
 }
 
+// --- Social card: the TV ident, and every card a page points at ---
+{
+  const origin = 'https://olwtelet.vercel.app'
+  const meta = (html, prop) =>
+    (html.match(
+      new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)
+    ) || [])[1] || ''
+  const ident = '/assets/og/ident.jpg'
+  for (const route of [
+    '/',
+    '/en/',
+    '/projetos/',
+    '/en/certificates/',
+    '/resumo/',
+    '/en/resume/',
+  ]) {
+    const html = page(route)
+    check(
+      `${route} shares the ident`,
+      meta(html, 'og:image') === origin + ident,
+      meta(html, 'og:image')
+    )
+    check(
+      `${route} ident is typed as JPEG`,
+      meta(html, 'og:image:type') === 'image/jpeg'
+    )
+    check(
+      `${route} ident alt describes the picture`,
+      /TV ident|vinheta/i.test(meta(html, 'og:image:alt')),
+      meta(html, 'og:image:alt')
+    )
+  }
+  const wrong = allHtml().flatMap((file) => {
+    const html = readFileSync(file, 'utf8')
+    const src = meta(html, 'og:image').replace(origin, '')
+    if (!src) return []
+    const type = src.endsWith('.jpg') ? 'image/jpeg' : 'image/png'
+    const ok =
+      existsSync(join(dist, src)) &&
+      meta(html, 'og:image:type') === type &&
+      meta(html, 'twitter:image') === origin + src
+    return ok ? [] : [`${file} -> ${src}`]
+  })
+  check(
+    'every og:image exists, with the right type and the same twitter:image',
+    wrong.length === 0,
+    wrong.join(', ')
+  )
+  const file = join(dist, ident)
+  const size = existsSync(file) ? statSync(file).size : 0
+  // WhatsApp skips the preview image when the file is too heavy
+  check(
+    'ident weighs under 300 kB',
+    size > 0 && size < 300_000,
+    `${size} bytes`
+  )
+}
+
 // --- end of checks ---
 
 for (const failure of failures) console.log(`FAIL ${failure}`)

@@ -11,6 +11,7 @@ import {
 } from '../i18n/routes'
 import {
   absoluteUrl,
+  imageType,
   serializeJsonLd,
   breadcrumbSchema,
   jsonLdDocument,
@@ -54,11 +55,9 @@ const metaDescription = description.trim()
 const shareTitle =
   socialTitle ??
   (title === SITE.displayName ? title : `${title} — ${SITE.displayName}`)
-const image = socialImage || SITE.ogImage[locale]
+const image = socialImage || SITE.ogImage.src
 const imageUrl = absoluteUrl(image)
-const imageAlt =
-  socialImageAlt ||
-  `${SITE.displayName} — ${SITE.author}, ${SITE.jobTitle[locale]}`
+const imageAlt = socialImageAlt || SITE.ogImage.alt[locale]
 
 // Breadcrumb structured data for inner pages (home has its own schemas).
 const isHome = path === '/' || path === '/en/'
@@ -140,7 +139,7 @@ if (!isHome && !noindex) {
   <meta property="og:image:alt" content={imageAlt} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:type" content={imageType(image)} />
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image" />

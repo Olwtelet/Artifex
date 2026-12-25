@@ -36,7 +36,7 @@ olwtelet.dev
 │   ├── favicon.*              # generated icon set
 │   └── site.webmanifest
 │
-├── scripts                    # generate-icons, generate-og, optimize-images
+├── scripts                    # generate-icons, generate-og, generate-ident, optimize-images
 │
 ├── src
 │   ├── components             # Header, Footer, ProjectList, ProjectDossier, CertificateGallery, TV effects, etc.
@@ -102,7 +102,8 @@ pnpm check            # astro type checking
 pnpm lint             # eslint
 pnpm format:check     # prettier check
 pnpm generate:icons   # regenerate the favicon/icon set from logo.svg
-pnpm generate:og      # regenerate Open Graph images
+pnpm generate:og      # regenerate the project pages' Open Graph images
+pnpm generate:ident   # redraw the site's social card, an 80s TV ident
 pnpm optimize:images  # re-optimize heavy raster assets
 ```
 

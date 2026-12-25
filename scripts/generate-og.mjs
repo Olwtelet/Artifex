@@ -1,10 +1,10 @@
 /**
- * Build-time Open Graph image generator (1200x630).
+ * Build-time Open Graph image generator for the project pages (1200x630).
+ * Every other page shares the TV ident drawn by generate-ident.mjs.
  *
  *   pnpm generate:og
  *
  * Renders an SVG "broadcast frame" template through sharp and writes:
- *   public/assets/og/home-en.png, home-pt-br.png
  *   public/assets/og/project-<slug>-<locale>.png  (for every project)
  *
  * No external APIs involved; output is committed so deploys never depend
@@ -166,32 +166,6 @@ function fitName(name) {
   return { size: 56, lines }
 }
 
-function homeSvg(locale) {
-  const lines =
-    locale === 'en'
-      ? {
-          role: 'FULL-STACK DEVELOPER',
-          areas: 'APPLIED AI / WEB / AUTOMATION / SECURITY',
-          place: 'BRASÍLIA, BRAZIL',
-        }
-      : {
-          role: 'DESENVOLVEDOR FULL-STACK',
-          areas: 'IA APLICADA / WEB / AUTOMAÇÃO / SEGURANÇA',
-          place: 'BRASÍLIA, BRASIL',
-        }
-
-  const content = `
-  ${header({ leftLabel: 'OLWTELET.VERCEL.APP', rightLabel: 'REC · CH 00' })}
-  ${glitchText({ x: 70, y: 288, size: 104, text: 'OLWTELET', spacing: 6 })}
-  ${plainText({ x: 72, y: 362, size: 40, text: 'ISAAC RODRIGUES', fill: '#e8e8e8', spacing: 4 })}
-  ${plainText({ x: 72, y: 416, size: 28, text: lines.role })}
-  ${plainText({ x: 72, y: 462, size: 26, text: lines.areas })}
-  ${plainText({ x: 72, y: 504, size: 26, text: lines.place })}
-  ${colorBars({ y: H - 96, height: 36 })}`
-
-  return frame(content)
-}
-
 function projectSvg(project, locale) {
   const t = useTranslations(locale)
   const lp = localizeProject(project, locale)
@@ -254,7 +228,6 @@ async function main() {
   await mkdir(outDir, { recursive: true })
 
   for (const locale of ['en', 'pt-br']) {
-    await render(homeSvg(locale), `home-${locale}.png`)
     for (const project of allProjects) {
       await render(
         projectSvg(project, locale),

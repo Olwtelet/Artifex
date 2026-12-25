@@ -66,8 +66,13 @@ export const SITE = {
     'Cybersecurity',
     'Application security',
   ],
+  /** Default social card, drawn by scripts/generate-ident.mjs. */
   ogImage: {
-    'pt-br': '/assets/og/home-pt-br.png',
-    en: '/assets/og/home-en.png',
-  } satisfies Record<Locale, string>,
+    src: '/assets/og/ident.jpg',
+    alt: {
+      'pt-br':
+        'Vinheta de TV no estilo dos anos 80: o logotipo cromado de Olwtelet atravessa o espaço deixando um rastro com as sete cores das barras de TV, sobre o nome OLWTELET.',
+      en: 'An 80s-style TV ident: the chrome Olwtelet logo crosses space, trailing the seven colors of TV test bars, above the name OLWTELET.',
+    } satisfies Record<Locale, string>,
+  },
 } as const

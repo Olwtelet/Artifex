@@ -8,6 +8,11 @@ export function absoluteUrl(path: string): string {
   return new URL(path, SITE.url).href
 }
 
+/** MIME type of a social card, from its extension. */
+export function imageType(path: string): string {
+  return path.endsWith('.jpg') ? 'image/jpeg' : 'image/png'
+}
+
 /**
  * Serialize JSON-LD so it is safe to inline in a <script> tag
  * (escapes `<` to prevent breaking out of the script context).
